@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>商业空间设计效果图提示词生成器 - 古月AI智能体</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Microsoft YaHei";
+}
+
+body{
+
+padding:40px;
+
+background:linear-gradient(135deg,#1c1c28,#3a3a55,#6c63ff,#00c9a7);
+background-size:400% 400%;
+animation:bgmove 18s infinite;
+
+color:white;
+
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+.title{
+
+font-size:34px;
+font-weight:800;
+text-align:center;
+margin-bottom:40px;
+
+background:linear-gradient(90deg,#fff,#8be9ff);
+-webkit-background-clip:text;
+color:transparent;
+
+}
+
+.panel{
+
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(14px);
+
+padding:30px;
+
+border-radius:16px;
+
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+
+margin-bottom:40px;
+
+}
+
+input{
+
+width:100%;
+padding:14px;
+
+border-radius:10px;
+
+border:none;
+
+margin-top:10px;
+margin-bottom:20px;
+
+font-size:15px;
+
+}
+
+button{
+
+width:100%;
+padding:14px;
+
+border:none;
+border-radius:10px;
+
+font-size:16px;
+font-weight:700;
+
+cursor:pointer;
+
+background:linear-gradient(135deg,#6c63ff,#00c9a7);
+color:white;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+
+}
+
+.results{
+
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(420px,1fr));
+gap:20px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(10px);
+
+padding:20px;
+
+border-radius:14px;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+box-shadow:0 20px 50px rgba(0,0,0,0.5);
+
+}
+
+.cardTitle{
+
+font-weight:700;
+margin-bottom:10px;
+color:#8be9ff;
+
+}
+
+.prompt{
+
+white-space:pre-wrap;
+line-height:1.6;
+font-size:14px;
+
+}
+
+.copy{
+
+margin-top:12px;
+
+padding:8px 14px;
+
+border:none;
+border-radius:8px;
+
+background:#6c63ff;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+商业空间设计效果图提示词生成器
+</div>
+
+<div class="panel">
+
+输入商业空间名称：
+
+<input id="text" placeholder="例如：咖啡店 / 潮牌服装店 / 网红餐厅 / 书店">
+
+<button onclick="create()">生成20组效果图提示词</button>
+
+</div>
+
+<div id="list" class="results"></div>
+
+</div>
+
+
+<script>
+
+function rand(arr){
+return arr[Math.floor(Math.random()*arr.length)]
+}
+
+const style=[
+
+"现代极简商业空间",
+"高级轻奢商业空间",
+"网红打卡商业空间",
+"未来科技商业空间",
+"工业风商业空间",
+"自然生态商业空间"
+
+]
+
+const light=[
+
+"暖色氛围灯光",
+"高级商业灯光",
+"柔和间接照明",
+"轨道射灯",
+"线性灯带",
+"艺术装饰灯"
+
+]
+
+const layout=[
+
+"开放式动线布局",
+"环形动线设计",
+"沉浸式体验动线",
+"中央展示区布局",
+"多节点体验动线"
+
+]
+
+const display=[
+
+"重点商品岛台展示",
+"墙面陈列展示系统",
+"橱窗式展示空间",
+"互动体验展示区",
+"品牌视觉展示区"
+
+]
+
+function create(){
+
+let text=document.getElementById("text").value
+
+if(text==""){
+alert("请输入商业空间名称")
+return
+}
+
+let list=document.getElementById("list")
+
+list.innerHTML=""
+
+for(let i=1;i<=20;i++){
+
+let prompt=
+
+`你需要设计的效果图是：${rand(style)}的${text}商业空间3D效果图，
+
+核心目标是引流、转化、品牌传递，
+
+服务对象是商家 + 消费者，
+
+关键考量因素是动线设计、商品展示、体验感，
+
+空间动线：${rand(layout)}，
+
+商品展示方式：${rand(display)}，
+
+空间灯光：${rand(light)}，
+
+设计重点：打造具有视觉吸引力和消费体验感的商业空间，
+
+整体风格：商业空间设计、品牌空间设计、真实3D效果图、室内空间摄影感，
+
+画面要求：高清3D渲染，正面视角，空间层次清晰，材质真实，适用于商业提案展示，可直接用于AI绘画生成`
+
+let card=document.createElement("div")
+
+card.className="card"
+
+card.innerHTML=`
+
+<div class="cardTitle">提示词 ${i}</div>
+
+<div class="prompt">${prompt}</div>
+
+<button class="copy" onclick="copy(this)">复制提示词</button>
+
+`
+
+list.appendChild(card)
+
+}
+
+}
+
+function copy(btn){
+
+let text=btn.previousElementSibling.innerText
+
+navigator.clipboard.writeText(text)
+
+btn.innerText="已复制"
+
+setTimeout(()=>{
+btn.innerText="复制提示词"
+},1500)
+
+}
+
+</script>
+
+</body>
+
+</html>
